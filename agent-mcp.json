@@ -1,0 +1,57 @@
+{
+    "available": false,
+    "front_man": "centinela_assistant",
+    "network": "centinela",
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "reason": "Static bundle: no application host, so no public MCP facade yet. The same read-only tools run in the browser via site-actions.js and bridge/action-bridge.html; their schemas are declared here so an MCP host can expose them unchanged later.",
+    "tools": [
+        {
+            "description": "Analyze a suspicious Spanish message; returns PELIGRO / SOSPECHOSO / PARECE SEGURO, score 0-100, signals with reasons, and safe next actions.",
+            "inputSchema": {
+                "properties": {
+                    "message": {
+                        "description": "Full text of the suspicious message, including its link if any.",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "message"
+                ],
+                "type": "object"
+            },
+            "name": "check_message"
+        },
+        {
+            "description": "Check a single link: official vs impersonated domain, shortener, suspicious TLD, IP host, punycode.",
+            "inputSchema": {
+                "properties": {
+                    "url": {
+                        "description": "The link exactly as received.",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "url"
+                ],
+                "type": "object"
+            },
+            "name": "check_url"
+        },
+        {
+            "description": "Turn a check_message result into a short plain-Spanish text ready to forward to family on WhatsApp.",
+            "inputSchema": {
+                "properties": {
+                    "message": {
+                        "description": "Full text of the suspicious message.",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "message"
+                ],
+                "type": "object"
+            },
+            "name": "explain_verdict"
+        }
+    ]
+}

@@ -1,0 +1,85 @@
+{
+    "actions": {
+        "agentTools": [
+            "check_message",
+            "check_url",
+            "explain_verdict"
+        ],
+        "bridge": "./bridge/action-bridge.html",
+        "module": "./site-actions.js",
+        "version": 1
+    },
+    "agent_mcp": {
+        "available": false,
+        "front_man": "centinela_assistant",
+        "network": "centinela",
+        "protocol": "nsdeploy-agent-mcp/v1",
+        "reason": "This is a static bundle; a public MCP facade requires an application host. See agent-mcp.json for the declared tool schemas."
+    },
+    "allowed_peers": [],
+    "brand": "CENTINELA — Escudo antiestafa en español",
+    "deployment": {
+        "browser_mock": false,
+        "direct_byok": true,
+        "direct_mcp_requires_cors": true,
+        "mode": "static",
+        "public_mcp_facade": false,
+        "self_contained_runtime": true
+    },
+    "linking": {
+        "exports": [
+            {
+                "aliases": [
+                    "centinela",
+                    "centinela_assistant"
+                ],
+                "front_man": "centinela_assistant",
+                "network": "centinela",
+                "url": "centinela"
+            }
+        ],
+        "imports": [],
+        "link_updates": {
+            "mode": "browser-local"
+        },
+        "protocol": "nsdeploy-link/v1"
+    },
+    "llm_router": {
+        "base_url": "https://api.otari.ai/api/v1",
+        "byok_router": "https://api.otari.ai/api/v1",
+        "mock": false,
+        "note": "Optional: the rule engine answers with no key at all. A visitor key only adds a plain-language AI explanation and stays in the visitor's browser."
+    },
+    "networks": [
+        {
+            "description": "Pega un mensaje o enlace sospechoso y recibe PELIGRO, SOSPECHOSO o PARECE SEGURO, por qué, y qué hacer. En español sencillo, para familias de Panamá y Latinoamérica.",
+            "front_man": "centinela_assistant",
+            "hocon": "./centinela.network.json",
+            "name": "centinela",
+            "sample_queries": [
+                "Me llegó esto: «Tu cuenta Yappy será bloqueada urgente, entra a yappy-seguro.xyz y da tu código». ¿Es estafa?",
+                "Hola mamá, cambié de número, necesito que me transfieras dinero. ¿Le creo?",
+                "¿Este enlace es del banco? https://banistmo-verifica.click/login",
+                "Gané un premio pero me piden pagar la cuota de liberación. ¿Pago?",
+                "Me aprobaron un préstamo sin requisitos pero debo pagar el seguro primero. ¿Es real?"
+            ],
+            "tags": [
+                "agentified-website",
+                "anti-scam",
+                "spanish",
+                "panama",
+                "safety",
+                "family-safety",
+                "whatsapp-safety"
+            ]
+        }
+    ],
+    "peer_policy": {
+        "deny_origins": [],
+        "mode": "open",
+        "note": "Any agent site may call CENTINELA's read-only check actions after its visitor agrees. CENTINELA itself calls no partner sites and shares no private context."
+    },
+    "theme": {
+        "primary": "#0e7c5b"
+    }
+}

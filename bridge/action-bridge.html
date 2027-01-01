@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CENTINELA — puente de acciones para otros agentes</title>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<p>Página puente de CENTINELA. Otros sitios agénticos la cargan en un marco
+oculto para usar las acciones de lectura <code>check_message</code>,
+<code>check_url</code> y <code>explain_verdict</code> sin salir de su página.
+No muestra nada al visitante y no envía datos a ningún servidor: el análisis
+corre aquí, en el navegador.</p>
+<script type="module">
+import { actions } from "../site-actions.js";
+
+const byName = Object.fromEntries(actions.map((a) => [a.name, a]));
+
+// Protocolo: el sitio que llama envía
+//   { type: "centinela:action", id, action: "check_message", args: { message } }
+// y recibe
+//   { type: "centinela:result", id, ok: true, result }  (o ok:false, error)
+// Solo acciones de lectura declaradas en agent-manifest.json; nada más.
+window.addEventListener("message", (event) => {
+  const data = event.data || {};
+  if (data.type !== "centinela:action") return;
+  const reply = (payload) =>
+    event.source?.postMessage({ type: "centinela:result", id: data.id, ...payload }, "*");
+  const action = byName[data.action];
+  if (!action || action.kind !== "read") {
+    reply({ ok: false, error: `Acción no disponible: ${String(data.action)}` });
+    return;
+  }
+  try {
+    reply({ ok: true, result: action.handler(data.args ?? {}) });
+  } catch (err) {
+    reply({ ok: false, error: String(err?.message ?? err) });
+  }
+});
+
+// Aviso de listo para el sitio que nos cargó.
+window.parent?.postMessage(
+  { type: "centinela:ready", actions: actions.map((a) => a.name) },
+  "*",
+);
+</script>
+</body>
+</html>

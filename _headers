@@ -1,0 +1,13 @@
+# Netlify / hosts compatibles: los archivos públicos del agente necesitan
+# CORS para que otros sitios agénticos puedan descubrirlos y llamarlos
+# (spec Open Agentic Web, sección de publicación web).
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/centinela.network.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/*
+  Access-Control-Allow-Origin: *
+/bridge/*
+  Access-Control-Allow-Origin: *
